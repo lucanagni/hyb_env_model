@@ -52,3 +52,8 @@ i=0: 0.25213, 4.82083, 7.27824, 8.55102, 8.86837; i=17 row ~6.3655-6.3953.
 - c(x) (0.0047 at x=0.005, 0.026 at 0.02, 0.139 at 0.1) is a phase-origin shift proportional to m; it cancels only in dpsi_lm = dphi_lm - dphi_22 (Honet eqs. 15, 56), so HybridInfAmplPhase hybridises dpsi. The (-1)^m part also cancels in dpsi; the global -1 does not (offset pi/2 - pi/m).
 - Residual after removing sign and shift: <=1e-4 rad for l<=5 at x=0.005; ~2e-3 for l=6..8 (all l=7,8; l=6 odd m), growing ~x^(3/2). Probably PN truncation of high-l modes; not checked.
 - Open: which convention Honet flipped (ask authors).
+
+## Hybrids.wl (2026-11-25)
+- Generation (`tools/make_Hybrids_wl.wls`): ~10 s. Load of `Hybrids.wl`: 0.75 s (incl. interpolation grids).
+- Per call, 1e4 calls at (x,ν,χ)=(0.05,0.01,0.5): HybridInfFlux ~100 µs, HybridHorFlux ~80 µs, HybridBindingEnergy ~45 µs, dHybridBindingEnergydx ~55 µs; HybridInfAmplPhase[3,2,...] ~240 µs.
+- Agreement with notebook definitions at 5 points (7 modes): ≤4e-16 relative; dE/dx matches a central finite difference to ~1e-11.
