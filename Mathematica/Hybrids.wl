@@ -11,7 +11,7 @@
                                                 BindingEnergy/BindingEnergy.wl and their grids)
      HybridInfFlux[x, nu, chi]            energy flux to infinity (eq. 43), physical normalisation
      HybridHorFlux[x, nu, chi]            horizon energy flux (eq. 44)
-     HybHorAngMomFlux[M, x, nu, chi]      horizon angular-momentum flux = M HybridHorFlux/x^(3/2)
+     HybridHorAngMomFlux[M, x, nu, chi]   horizon angular-momentum flux = M HybridHorFlux/x^(3/2)
      HybridBindingEnergy[M, x, nu, chi]   M nu EhatHyb, 0PA (eq. 47 without nu^2 terms)
      dHybridBindingEnergydx[M, x, nu, chi] d/dx of the above
      HybridInfAmplPhase[l, m, x, nu, chi] {amplitude, phase} of the SF+PN mode hybrid (eqs. 53-56), m >= 1, l = 2..8
@@ -27,7 +27,7 @@ BeginPackage["Hybrids`", {"FluxInterpolation`", "ModeInterpolation`", "BindingEn
 
 HybridInfFlux::usage = "HybridInfFlux[x, nu, chi]: SF+PN hybrid energy flux to infinity (Honet eq. 43).";
 HybridHorFlux::usage = "HybridHorFlux[x, nu, chi]: SF+PN hybrid horizon energy flux (Honet eq. 44).";
-HybHorAngMomFlux::usage = "HybHorAngMomFlux[M, x, nu, chi] = M HybridHorFlux/x^(3/2).";
+HybridHorAngMomFlux::usage = "HybridHorAngMomFlux[M, x, nu, chi] = M HybridHorFlux/x^(3/2).";
 HybridBindingEnergy::usage = "HybridBindingEnergy[M, x, nu, chi]: M nu EhatHyb, 0PA SF+PN hybrid binding energy (Honet eq. 47 without nu^2 terms).";
 dHybridBindingEnergydx::usage = "dHybridBindingEnergydx[M, x, nu, chi]: x-derivative of HybridBindingEnergy.";
 HybridInfAmplPhase::usage = "HybridInfAmplPhase[l, m, x, nu, chi]: {amplitude, phase} of the SF+PN hybrid mode (Honet eqs. 53-56), m >= 1.";
@@ -154,7 +154,7 @@ FhatInfSF[x_, χ_] := FluxInf[r0Of[x, χ], χ]/((32/5) x^5);
 HybridInfFlux[x_, ν_, χ_] := (32/5) ν^2 x^5 (FhatInfSF[x, χ] + FhatInfPN1[x, ν, χ] - FhatInfPN0[x, χ]);
 
 HybridHorFlux[x_, ν_, χ_] := ν^2 (FluxHor[r0Of[x, χ], χ] + FhorN2[x, ν, χ] - FhorN2c[x, χ]);
-HybHorAngMomFlux[M_, x_, ν_, χ_] := M HybridHorFlux[x, ν, χ]/x^(3/2);
+HybridHorAngMomFlux[M_, x_, ν_, χ_] := M HybridHorFlux[x, ν, χ]/x^(3/2);
 
 EhatHyb[x_, ν_, χ_] := EhatGeo[x, χ] + EhatPN[x, ν, χ] - EhatPN0[x, χ];
 HybridBindingEnergy[M_, x_, ν_, χ_] := M ν EhatHyb[x, ν, χ];
